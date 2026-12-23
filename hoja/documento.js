@@ -44,7 +44,7 @@ function requisitos(E) {
   const V = E.vac, R = [], junto = (...a) => a.filter(Boolean).join(', '); if (!V?.dice) return R;
   const pon = (a, b = '') => { if (!R.some(r => r[0] === a)) R.push([a, b]); }, pide = t => V.dice.filter(d => d[0] === t).map(d => d[1]), T = vivos(E).filter(t => t.o !== NUNCA && dura(t)), n = meses(E, T), en = L => ' en ' + enlista(areasDe(E, L).slice(0, 4)), pide1 = `Experiencia de ${tiempo(V.exp)} o más`;
   if (V.exp && n >= V.exp) pon(pide1, tiempo(n) + en(T)); else if (V.exp && minimo(E) >= V.exp) pon(pide1, tiempoDe(E) + en());
-  V.tareas.forEach(([i, k]) => { const t = E.trabajos[i]; if (t && k in t.piezas) pon(mayus(OFICIOS[t.o].piezas[k].f), junto(t.donde || titulo(t), anos(t))); });
+  V.tareas.forEach(([i, k, L]) => { const t = E.trabajos[i]; if (t && k in t.piezas) pon(mayus(L?.length ? enlista(L) : OFICIOS[t.o].piezas[k].f), junto(t.donde || titulo(t), anos(t))); });
   const S = new Map(); pide('estudio').forEach(v => { const s = E.estudios.filter(s => s.n >= v && s.va === 'si').sort((a, b) => a.n - b.n)[0]; if (s) S.set(s, Math.max(v, S.get(s) || 0)); }); [...S].forEach(([s, v]) => pon(s.n === v ? ['Primaria', 'Bachiller', 'Formación técnica', 'Formación tecnológica', 'Estudios universitarios'][v] : 'Estudios', junto(s.n === 1 ? s.titulo.replace(/^Bachiller /, '') : estudio(s), s.donde, s.ano)));
   pide('curso').forEach(v => { const x = E.cursos.find(x => x.n === v); if (x) pon('Curso de ' + minus(v), junto(x.donde, x.ano)); });
   const P = Object.fromEntries(pide('sabe').filter(v => v in E.sabe).map(v => [v, E.sabe[v]])); if (Object.keys(P).length) pon('Programas y herramientas', enlista(conNivel(P, v => ` (${v})`)));
