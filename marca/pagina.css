@@ -1,0 +1,12 @@
+:root{--n:#17161A;--s:#232126;--r:#3D3C3F;--t:#EDE6DD;--g:#A8A29C;--m:#D0558A;--serif:"Cormorant Garamond",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--n);color:var(--t);font:500 17px/1.45 Manrope,"Segoe UI",sans-serif}
+main{min-height:100vh;min-height:100dvh;max-width:480px;margin:0 auto;padding:22px 24px 26px;display:flex;flex-direction:column}
+main>img{height:30px;align-self:flex-start;display:block}
+h1{font:300 clamp(46px,13.4vw,60px)/.94 var(--serif);letter-spacing:-.028em;margin:auto 0 16px;text-wrap:balance}
+p{margin:0;color:var(--g);text-wrap:pretty}
+a{color:inherit;text-decoration:none}:focus-visible{outline:2px solid var(--m);outline-offset:3px;border-radius:4px}
+.ir{display:block;margin:34px 0 auto;background:var(--s);border-radius:16px;padding:20px 20px 22px}
+.ir b{display:block;font:400 30px/1.05 var(--serif);letter-spacing:-.01em;margin-bottom:7px}.ir span{color:var(--g)}
+.ir u{display:block;margin-top:16px;text-decoration:none;font-weight:600;color:var(--t)}
+.pie{padding-top:26px;font-size:16px}.pie a{color:var(--t);font-weight:600;border-bottom:1px solid var(--g);padding-bottom:1px}
